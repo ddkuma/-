@@ -1,0 +1,2390 @@
+/* 全局样式 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    color: #333;
+}
+
+/* 管理端样式 */
+.admin-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.admin-header {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.admin-header h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.judge-status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.judge-status-item {
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    border: 2px solid #ddd;
+}
+
+.judge-status-item {
+    padding: 10px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+    border: 2px solid #ddd;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.judge-name {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.judge-status {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.judge-status-item.online {
+    background: #4CAF50;
+    color: white;
+    border-color: #4CAF50;
+}
+
+.judge-status-item.offline {
+    background: #f44336;
+    color: white;
+    border-color: #f44336;
+}
+
+/* 状态变化动画 */
+.judge-status-item.status-changed {
+    animation: statusFlash 1s ease;
+    border-width: 3px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.8);
+}
+
+@keyframes statusFlash {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; transform: scale(1.05); }
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .judge-status-grid {
+        grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    }
+    
+    .judge-name {
+        font-size: 12px;
+    }
+    
+    .judge-status {
+        font-size: 11px;
+    }
+}
+
+.admin-main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.competitor-push, .score-results, .competitor-list {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.push-controls {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.push-controls input {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.push-controls button {
+    padding: 10px 20px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.push-controls button:hover {
+    background: #45a049;
+}
+
+.current-competitor {
+    text-align: center;
+}
+
+.competitor-display {
+    font-size: 48px;
+    font-weight: bold;
+    color: #2196F3;
+    padding: 20px;
+    background: #f0f8ff;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+.competitor-display.active {
+    background: #e8f5e8;
+    color: #4CAF50;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.score-display {
+    margin-top: 20px;
+}
+
+.score-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+}
+
+.score-item:last-child {
+    border-bottom: none;
+}
+
+.average-score {
+    background: #4CAF50;
+    color: white;
+    padding: 15px;
+    text-align: center;
+    border-radius: 5px;
+    margin-top: 15px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* 评委端样式 */
+.judge-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.judge-header {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.judge-buttons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.judge-btn {
+    padding: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    background: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.judge-btn:hover {
+    background: #1976D2;
+    transform: translateY(-2px);
+}
+
+.judge-welcome {
+    color: #4CAF50;
+}
+
+.judge-welcome button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: #f44336;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.judge-main {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    min-height: 400px;
+}
+
+.scoring-section {
+    text-align: center;
+}
+
+.competitor-number {
+    font-size: 36px;
+    font-weight: bold;
+    color: #FF5722;
+    padding: 20px;
+    background: #fff3e0;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.competitor-number.active {
+    background: #e8f5e8;
+    color: #4CAF50;
+    animation: pulse 2s infinite;
+}
+
+/* 虚拟键盘样式 */
+.score-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.score-display input {
+    width: 200px;
+    padding: 15px;
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+    border: 3px solid #ddd;
+    border-radius: 10px;
+    background: #f8f9fa;
+    color: #333;
+    transition: all 0.3s ease;
+}
+
+.score-display input:focus {
+    outline: none;
+    border-color: #4CAF50;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+}
+
+.score-display input.error {
+    border-color: #ff4444;
+    background: #ffe6e6;
+}
+
+.score-display .unit {
+    font-size: 20px;
+    font-weight: bold;
+    color: #666;
+}
+
+.virtual-keyboard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin: 30px auto;
+    max-width: 450px;
+    padding: 20px;
+    background: #f5f5f5;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.keyboard-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+}
+
+.key-btn {
+    min-width: 100px;
+    min-height: 80px;
+    padding: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    touch-action: manipulation;
+}
+
+.key-btn:hover {
+    background: #2196F3;
+    color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.25);
+}
+
+.key-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+/* 按钮按下效果 */
+.key-btn.pressed {
+    transform: translateY(2px) scale(0.95) !important;
+    background: #1976D2 !important;
+    color: white !important;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3) !important;
+}
+
+/* 特殊按钮的按下效果 */
+.key-btn.special.pressed {
+    background: #f57c00 !important;
+}
+
+.key-btn.special.danger.pressed {
+    background: #d32f2f !important;
+}
+.key-btn:focus {
+    outline: 3px solid #4CAF50;
+    outline-offset: 2px;
+}
+
+/* 针对移动设备优化 */
+@media (max-width: 768px) {
+    .virtual-keyboard {
+        max-width: 90vw;
+        gap: 15px;
+        padding: 25px;
+    }
+    
+    .key-btn {
+        min-width: 80px;
+        min-height: 70px;
+        font-size: 32px;
+        font-weight: bold;
+    }
+    
+    .keyboard-row {
+        gap: 15px;
+    }
+    
+    .score-display input {
+        width: 250px;
+        font-size: 28px;
+    }
+}
+
+.key-btn.special {
+    background: #ff9800;
+    color: white;
+}
+
+.key-btn.special:hover {
+    background: #f57c00;
+}
+
+.key-btn.special.danger {
+    background: #f44336;
+}
+
+.key-btn.special.danger:hover {
+    background: #d32f2f;
+}
+
+.score-input-grid {
+    display: none; /* 隐藏原有的分数按钮网格 */
+}
+
+.score-btn {
+    display: none; /* 隐藏原有的分数按钮 */
+}
+
+.score-controls {
+    margin: 20px 0;
+}
+
+.score-controls button {
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    margin: 0 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.score-controls button:first-child {
+    background: #ff9800;
+    color: white;
+}
+
+.submit-btn {
+    background: #4CAF50 !important;
+    color: white !important;
+}
+
+.score-controls button:hover {
+    opacity: 0.8;
+}
+
+.current-score {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    margin-top: 20px;
+}
+
+.waiting-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+}
+
+.waiting-message {
+    text-align: center;
+    color: #666;
+}
+
+.waiting-message h2 {
+    color: #2196F3;
+    margin-bottom: 10px;
+}
+
+.judge-footer {
+    margin-top: 20px;
+    text-align: center;
+    padding: 15px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    color: white;
+}
+
+.connection-status {
+    font-weight: bold;
+    color: #666;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 10px;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.connection-status.connected {
+    color: #4CAF50;
+    background-color: #e8f5e9;
+    border: 1px solid #c8e6c9;
+}
+
+.connection-status.disconnected {
+    color: #f44336;
+    background-color: #ffebee;
+    border: 1px solid #ffcdd2;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.7; }
+    100% { opacity: 1; }
+}
+
+/* 评委状态改进样式 */
+.judge-status-item {
+    padding: 10px 15px;
+    margin: 5px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    position: relative;
+    font-weight: 500;
+}
+
+.judge-status-item.online {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border-color: #4caf50;
+}
+
+.judge-status-item.offline {
+    background-color: #f5f5f5;
+    color: #666;
+    border-color: #ddd;
+}
+
+.judge-status-item.away {
+    background-color: #fff3e0;
+    color: #e65100;
+    border-color: #ff9800;
+}
+
+.judge-status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
+}
+
+.judge-status-dot.online {
+    background-color: #4caf50;
+    animation: pulse-online 2s infinite;
+}
+
+.judge-status-dot.offline {
+    background-color: #9e9e9e;
+}
+
+.judge-status-dot.away {
+    background-color: #ff9800;
+    animation: pulse-away 1.5s infinite;
+}
+
+@keyframes pulse-online {
+    0% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0.7); }
+    70% { box-shadow: 0 0 0 6px rgba(76, 175, 80, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(76, 175, 80, 0); }
+}
+
+@keyframes pulse-away {
+    0% { box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.7); }
+    70% { box-shadow: 0 0 0 6px rgba(255, 152, 0, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 152, 0, 0); }
+}
+
+.judge-status-time {
+    font-size: 12px;
+    opacity: 0.8;
+    margin-left: 5px;
+}
+
+.judge-status-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+}
+
+.no-data {
+    text-align: center;
+    color: #999;
+    font-style: italic;
+    padding: 20px;
+}
+
+/* 选手列表样式 */
+.competitor-list-items {
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+}
+
+.competitor-item {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    margin: 0;
+    border-radius: 8px;
+    border-left: 4px solid #ddd;
+    background: white;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+}
+
+.competitor-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, currentColor 0%, transparent 100%);
+    opacity: 0.8;
+}
+
+.competitor-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+
+.competitor-item.waiting {
+    background: linear-gradient(135deg, #f9f9f9 0%, #f5f5f5 100%);
+    border-left-color: #999;
+    color: #666;
+}
+
+.competitor-item.scoring {
+    background: linear-gradient(135deg, #e8f5e8 0%, #e0f2e0 100%);
+    border-left-color: #4CAF50;
+    color: #2e7d32;
+    animation: subtlePulse 3s infinite ease-in-out;
+}
+
+.competitor-item.completed {
+    background: linear-gradient(135deg, #f0f8ff 0%, #e6f2ff 100%);
+    border-left-color: #2196F3;
+    color: #1565c0;
+}
+
+.competitor-basic {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.competitor-number {
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.status {
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+}
+
+.competitor-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 13px;
+    opacity: 0.8;
+}
+
+/* 选手列表动画效果 */
+@keyframes subtlePulse {
+    0%, 100% { box-shadow: 0 2px 6px rgba(76, 175, 80, 0.15); }
+    50% { box-shadow: 0 4px 12px rgba(76, 175, 80, 0.25); }
+}
+
+/* 响应式选手列表 */
+@media (max-width: 768px) {
+    .competitor-list-items {
+        grid-template-columns: 1fr;
+    }
+    
+    .competitor-item {
+        padding: 15px;
+    }
+    
+    .competitor-number {
+        font-size: 16px;
+    }
+}
+
+/* ==================== 评分统计分析模块样式 ==================== */
+
+.statistics-section {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.statistics-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.statistics-header h2 {
+    color: #333;
+    margin: 0;
+}
+
+.statistics-controls {
+    display: flex;
+    gap: 10px;
+}
+
+.statistics-controls button {
+    padding: 8px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.statistics-btn {
+    background: #2196F3;
+    color: white;
+}
+
+.statistics-btn:hover {
+    background: #1976D2;
+}
+
+.view-toggle-btn {
+    background: #4CAF50;
+    color: white;
+}
+
+.view-toggle-btn:hover {
+    background: #45a049;
+}
+
+.export-btn {
+    background: #ff9800;
+    color: white;
+}
+
+.export-btn:hover {
+    background: #f57c00;
+}
+
+/* CSV导出按钮样式 */
+.export-csv-btn {
+    background: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.export-csv-btn:hover {
+    background: #45a049;
+    transform: translateY(-1px);
+}
+
+.export-csv-btn:disabled {
+    background: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* 统计概览 */
+.statistics-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.overview-item {
+    text-align: center;
+    padding: 15px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.overview-item .overview-label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.overview-item .overview-value {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2196F3;
+}
+
+/* 统计内容区域 */
+.statistics-content {
+    margin-top: 20px;
+}
+
+.statistics-table {
+    overflow-x: auto;
+}
+
+.stats-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.stats-table th,
+.stats-table td {
+    padding: 12px 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+.stats-table th {
+    background: #f5f5f5;
+    font-weight: bold;
+    color: #333;
+}
+
+.stats-table tr:hover {
+    background: #f9f9f9;
+}
+
+.detail-btn {
+    padding: 6px 12px;
+    background: #2196F3;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.detail-btn:hover {
+    background: #1976D2;
+}
+
+/* 一致性状态 */
+.consistency-high {
+    color: #4CAF50;
+    font-weight: bold;
+}
+
+.consistency-medium {
+    color: #FFEB3B;
+    font-weight: bold;
+}
+
+.consistency-low {
+    color: #FF9800;
+    font-weight: bold;
+}
+
+.consistency-poor {
+    color: #F44336;
+    font-weight: bold;
+}
+
+.consistency-unknown {
+    color: #999;
+}
+
+/* 图表视图 */
+.statistics-charts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.chart-container {
+    text-align: center;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.chart-container h4 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.chart-container canvas {
+    max-width: 100%;
+    border-radius: 8px;
+    background: white;
+}
+
+/* 详细评分模态框 */
+.modal.large-modal {
+    max-width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.detailed-scores-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.summary-item {
+    text-align: center;
+}
+
+.summary-label {
+    display: block;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.summary-value {
+    display: block;
+    font-size: 20px;
+    font-weight: bold;
+    color: #2196F3;
+}
+
+/* 详细评分表格 */
+.detailed-scores-list {
+    margin: 20px 0;
+}
+
+.detailed-scores-list h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.scores-table-container {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.detailed-scores-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.detailed-scores-table th,
+.detailed-scores-table td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #eee;
+}
+
+.detailed-scores-table th {
+    background: #f5f5f5;
+    font-weight: bold;
+    position: sticky;
+    top: 0;
+}
+
+.score-value {
+    font-weight: bold;
+    color: #2196F3;
+}
+
+.score-rank-1 .score-value {
+    color: #FFD700;
+    font-size: 18px;
+}
+
+.score-rank-2 .score-value {
+    color: #C0C0C0;
+    font-size: 16px;
+}
+
+.score-rank-3 .score-value {
+    color: #CD7F32;
+    font-size: 15px;
+}
+
+/* 评分分析 */
+.score-analysis {
+    margin: 20px 0;
+}
+
+.score-analysis h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.range-bars {
+    margin-top: 15px;
+}
+
+.range-bar {
+    display: flex;
+    align-items: center;
+    margin: 8px 0;
+}
+
+.range-label {
+    width: 80px;
+    font-size: 12px;
+    color: #666;
+}
+
+.range-bar-container {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    background: #f0f0f0;
+    border-radius: 4px;
+    height: 20px;
+    position: relative;
+}
+
+.range-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+.range-count {
+    position: absolute;
+    right: 5px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* 评委活动分析 */
+.judge-activity {
+    margin-top: 20px;
+}
+
+.judge-activity h3 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.judge-activity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+/* 测试指南样式 */
+.test-guide {
+    background: #e3f2fd;
+    border: 1px solid #2196F3;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px 0;
+    font-family: 'Microsoft YaHei', Arial, sans-serif;
+}
+
+.test-guide h3 {
+    color: #1976d2;
+    margin-top: 0;
+}
+
+.test-guide ol {
+    color: #333;
+    line-height: 1.6;
+}
+
+.test-guide li {
+    margin: 8px 0;
+}
+
+.test-guide .success {
+    background: #d4edda;
+    color: #155724;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #c3e6cb;
+    margin-top: 15px;
+}
+
+.test-guide .warning {
+    background: #fff3cd;
+    color: #856404;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #ffeaa7;
+    margin-top: 15px;
+}
+
+/* 评分结果显示改进 */
+.score-section {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.scores-list {
+    margin: 15px 0;
+}
+
+.score-item.ranked {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 15px;
+    margin: 8px 0;
+    background: white;
+    border-radius: 6px;
+    border-left: 4px solid #2196F3;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.judge-name {
+    font-weight: 500;
+    color: #333;
+}
+
+.score-value {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2196F3;
+}
+
+.rank {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.average-score.final {
+    background: linear-gradient(135deg, #2196F3, #21CBF3);
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    margin: 15px 0;
+    font-size: 16px;
+}
+
+.score-actions {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.btn-primary, .btn-secondary {
+    padding: 10px 20px;
+    margin: 0 5px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: #2196F3;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1976d2;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+    transform: translateY(-1px);
+}
+
+.btn-danger {
+    background: #e53e3e;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-danger:hover {
+    background: #c53030;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(229, 62, 62, 0.3);
+}
+
+.btn-danger:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(229, 62, 62, 0.3);
+}
+
+/* 所有已完成选手显示 */
+.all-completed-scores {
+    background: #f8f9fa;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+.completed-scores-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.competitor-score-card {
+    background: white;
+    border-radius: 8px;
+    padding: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: transform 0.2s ease;
+}
+
+.competitor-score-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.card-header h5 {
+    margin: 0;
+    color: #333;
+    font-size: 16px;
+}
+
+.completion-badge {
+    background: #28a745;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.score-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.stat-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #666;
+}
+
+.stat-value {
+    font-weight: bold;
+    color: #2196F3;
+}
+
+.detail-btn {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    margin-top: 10px;
+    transition: background 0.3s ease;
+}
+
+.detail-btn:hover {
+    background: #0056b3;
+}
+
+.judge-activity-item {
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #ddd;
+}
+
+.judge-activity-item.high {
+    background: #e8f5e8;
+    border-left-color: #4CAF50;
+}
+
+.judge-activity-item.medium {
+    background: #fff3e0;
+    border-left-color: #FF9800;
+}
+
+.judge-activity-item.low {
+    background: #ffebee;
+    border-left-color: #f44336;
+}
+
+.judge-activity-item.none {
+    background: #f5f5f5;
+    border-left-color: #999;
+}
+
+.judge-name {
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.activity-stats {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.activity-bar {
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.activity-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+}
+
+/* 模态框操作按钮 */
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.export-btn,
+.close-btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.export-btn {
+    background: #4CAF50;
+    color: white;
+}
+
+.export-btn:hover {
+    background: #45a049;
+}
+
+.close-btn {
+    background: #f44336;
+    color: white;
+}
+
+.close-btn:hover {
+    background: #d32f2f;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .admin-main {
+        grid-template-columns: 1fr;
+    }
+    
+    .statistics-charts {
+        grid-template-columns: 1fr;
+    }
+    
+    .statistics-overview {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .detailed-scores-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .judge-activity-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .modal.large-modal {
+        width: 95%;
+        margin: 20px auto;
+    }
+    
+    .stats-table {
+        font-size: 12px;
+    }
+    
+    .stats-table th,
+    .stats-table td {
+        padding: 8px 4px;
+    }
+}
+
+.competitor-item .status {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 12px;
+    background: #e0e0e0;
+    color: #666;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .admin-main {
+        grid-template-columns: 1fr;
+    }
+    
+    .score-input-grid {
+        grid-template-columns: repeat(5, 1fr);
+    }
+    
+    .judge-buttons {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* 统计功能样式 */
+.statistics-buttons {
+    display: flex;
+    gap: 15px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.statistics-buttons button {
+    padding: 12px 24px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.statistics-buttons button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.statistics-buttons button:first-child {
+    background: #2196F3;
+    color: white;
+}
+
+.statistics-buttons button:nth-child(2) {
+    background: #FF9800;
+    color: white;
+}
+
+.statistics-buttons button:nth-child(3) {
+    background: #4CAF50;
+    color: white;
+}
+
+.statistics-buttons button:nth-child(4) {
+    background: #9C27B0;
+    color: white;
+}
+
+/* 模态框样式 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background-color: white;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 800px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #eee;
+}
+
+.modal-header h2 {
+    color: #333;
+    margin: 0;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.close:hover,
+.close:focus {
+    color: #000;
+    text-decoration: none;
+}
+
+/* 已完成选手列表样式 */
+.completed-competitors-list {
+    margin: 20px 0;
+}
+
+.completed-competitor-item {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+    margin: 10px 0;
+    transition: all 0.3s ease;
+}
+
+.completed-competitor-item:hover {
+    background: #e9ecef;
+    transform: translateX(5px);
+}
+
+.completed-competitor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.completed-competitor-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+.completed-competitor-scores {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.score-stat {
+    text-align: center;
+    padding: 8px;
+    background: white;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+}
+
+.score-stat-label {
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.score-stat-value {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* 选手统计样式 */
+.competitor-stats-summary {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+.competitor-stats-summary h4 {
+    margin: 0 0 15px 0;
+    color: #333;
+    font-size: 18px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.stat-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    border-left: 4px solid #adb5bd;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.stat-card .stat-icon {
+    font-size: 20px;
+    margin-bottom: 5px;
+    display: block;
+}
+
+.stat-card .stat-label {
+    font-size: 14px;
+    color: #666;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.stat-card .stat-value {
+    font-size: 24px;
+    font-weight: bold;
+    color: #333;
+    display: block;
+    margin-bottom: 2px;
+}
+
+.stat-card .stat-unit {
+    font-size: 12px;
+    color: #999;
+}
+
+/* 状态颜色 */
+.stat-card.waiting {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    border-left-color: #ffc107;
+}
+
+.stat-card.scoring {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+    border-left-color: #28a745;
+}
+
+.stat-card.completed {
+    background: linear-gradient(135deg, #cce7ff 0%, #b3d9ff 100%);
+    border-left-color: #007bff;
+}
+
+/* 响应式统计 */
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .stat-card {
+        padding: 12px;
+    }
+    
+    .stat-card .stat-value {
+        font-size: 20px;
+    }
+}
+
+/* 统计信息样式 */
+.statistics-overview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.stat-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    text-align: center;
+    border-left: 4px solid #2196F3;
+}
+
+.stat-card.judges {
+    border-left-color: #4CAF50;
+}
+
+.stat-card.completion {
+    border-left-color: #FF9800;
+}
+
+.stat-card.average {
+    border-left-color: #9C27B0;
+}
+
+.stat-card h3 {
+    margin: 0 0 10px 0;
+    color: #333;
+    font-size: 16px;
+}
+
+.stat-value {
+    font-size: 32px;
+    font-weight: bold;
+    color: #2196F3;
+    margin: 10px 0;
+}
+
+.stat-unit {
+    font-size: 14px;
+    color: #666;
+}
+
+/* 分布图表样式 */
+.distribution-chart {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.chart-bars {
+    display: flex;
+    align-items: end;
+    height: 200px;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.chart-bar {
+    flex: 1;
+    background: linear-gradient(to top, #2196F3, #64B5F6);
+    border-radius: 5px 5px 0 0;
+    position: relative;
+    min-height: 20px;
+    transition: all 0.3s ease;
+}
+
+.chart-bar:hover {
+    background: linear-gradient(to top, #1976D2, #42A5F5);
+}
+
+.chart-bar-label {
+    position: absolute;
+    bottom: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: #666;
+    white-space: nowrap;
+}
+
+.chart-bar-value {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+}
+
+/* 导出功能样式 */
+.export-section {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.export-info {
+    margin: 15px 0;
+    color: #666;
+}
+
+.export-buttons {
+    margin-top: 20px;
+}
+
+.export-buttons button {
+    padding: 15px 30px;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+}
+
+.export-buttons button:first-child {
+    background: #4CAF50;
+    color: white;
+}
+
+.export-buttons button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* ==================== 新添加UI元素样式 ==================== */
+
+/* 加载动画样式 */
+.spinner {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid #f3f3f3;
+    border-top: 3px solid #2196F3;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    margin-right: 10px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.spinner-border {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    border: 0.25em solid #f3f3f3;
+    border-top: 0.25em solid #2196F3;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+.btn .spinner-border {
+    width: 1em;
+    height: 1em;
+    margin-right: 5px;
+}
+
+/* 错误消息样式 */
+.error-message {
+    background: #f8d7da;
+    color: #721c24;
+    padding: 10px 15px;
+    border-radius: 5px;
+    border: 1px solid #f5c6cb;
+    margin: 10px 0;
+}
+
+.error-message .spinner-border {
+    border-color: #f8d7da;
+    border-top-color: #721c24;
+}
+
+/* 完成状态标识符样式 */
+.completion-indicator {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-left: 8px;
+}
+
+.completion-indicator.completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.completion-indicator.scoring {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.completion-indicator.waiting {
+    background: #f8f9fa;
+    color: #6c757d;
+}
+
+.completion-indicator i {
+    margin-right: 4px;
+    font-size: 10px;
+}
+
+/* 统计更新动画 */
+.stats-update {
+    animation: pulse 0.5s ease-in-out;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+/* 选手列表新样式增强 */
+.competitor-item {
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.competitor-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+}
+
+.competitor-item.scoring::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #4CAF50, #8BC34A);
+    animation: progress 2s infinite ease-in-out;
+}
+
+@keyframes progress {
+    0% { width: 0%; }
+    50% { width: 100%; }
+    100% { width: 0%; }
+}
+
+/* 重新设计的状态指示器 */
+.status-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+.status-indicator.waiting {
+    background-color: #6c757d;
+}
+
+.status-indicator.scoring {
+    background-color: #ffc107;
+    box-shadow: 0 0 6px rgba(255, 193, 7, 0.6);
+}
+
+.status-indicator.completed {
+    background-color: #28a745;
+    box-shadow: 0 0 6px rgba(40, 167, 69, 0.6);
+}
+
+/* 重试按钮增强样式 */
+.retry-btn {
+    background: #ffc107;
+    color: #212529;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: bold;
+    margin-left: 10px;
+    transition: all 0.3s ease;
+}
+
+.retry-btn:hover {
+    background: #e0a800;
+    transform: translateY(-1px);
+}
+
+.retry-btn:active {
+    transform: translateY(0);
+}
+
+/* ==================== 新添加UI元素样式 ==================== */
+
+/* Loading状态样式 */
+.loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #666;
+    font-size: 14px;
+}
+
+.loading .spinner {
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+    margin-right: 8px;
+}
+
+/* 已完成评分列表样式 */
+.completed-scores-list {
+    margin: 20px 0;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+}
+
+.competitor-score-item {
+    background: white;
+    margin: 15px 0;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.competitor-score-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.competitor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.competitor-header h3 {
+    margin: 0;
+    color: #333;
+    font-size: 18px;
+}
+
+.score-count {
+    background: #e3f2fd;
+    color: #1976d2;
+    padding: 4px 12px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.score-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 15px 0;
+}
+
+.score-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    background: #f8f9fa;
+    border-radius: 6px;
+}
+
+.score-item .label {
+    font-size: 14px;
+    color: #666;
+    font-weight: 500;
+}
+
+.score-item .value {
+    font-size: 16px;
+    font-weight: bold;
+    color: #2196F3;
+}
+
+.competitor-actions {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.detail-button {
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.detail-button:hover {
+    background: #0056b3;
+    transform: translateY(-1px);
+}
+
+.completed-scores-footer {
+    margin-top: 20px;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+}
+
+.stats-summary {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.stats-summary p {
+    margin: 0;
+    color: #666;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .statistics-buttons {
+        flex-direction: column;
+    }
+    
+    .statistics-buttons button {
+        width: 100%;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+        padding: 20px;
+    }
+    
+    .statistics-overview {
+        grid-template-columns: 1fr;
+    }
+    
+    .completed-competitor-scores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .chart-bars {
+        height: 150px;
+    }
+    
+    .completion-indicator {
+        font-size: 10px;
+        padding: 2px 6px;
+    }
+    
+    .retry-btn {
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+    
+    .actions {
+        flex-direction: column;
+    }
+    
+    .score-summary {
+        grid-template-columns: 1fr;
+    }
+    
+    .competitor-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}
+
+/* 计时器样式 */
+.timer-display {
+    display: inline-flex;
+    align-items: center;
+    background: #f8f9fa;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #666;
+    margin-left: 10px;
+}
+
+.timer-icon {
+    margin-right: 5px;
+    font-size: 10px;
+}
+
+/* 导出功能增强样式 */
+.export-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.export-status.success {
+    background: #d4edda;
+    color: #155724;
+}
+
+.export-status.error {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.export-status.processing {
+    background: #cce7ff;
+    color: #004085;
+}
+
+/* 评分通知样式 */
+.scoring-notice {
+    background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+    border-left: 4px solid #ffc107;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 2px 8px rgba(255, 193, 7, 0.15);
+    animation: noticePulse 4s infinite ease-in-out;
+}
+
+.scoring-notice h4 {
+    margin: 0 0 10px 0;
+    color: #856404;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.scoring-notice p {
+    margin: 0;
+    color: #6c5303;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+@keyframes noticePulse {
+    0%, 100% { box-shadow: 0 2px 8px rgba(255, 193, 7, 0.15); }
+    50% { box-shadow: 0 4px 16px rgba(255, 193, 7, 0.25); }
+}
+
+/* 响应式通知 */
+@media (max-width: 768px) {
+    .scoring-notice {
+        padding: 15px;
+    }
+    
+    .scoring-notice h4 {
+        font-size: 16px;
+    }
+    
+    .scoring-notice p {
+        font-size: 14px;
+    }
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .statistics-buttons {
+        flex-direction: column;
+    }
+    
+    .statistics-buttons button {
+        width: 100%;
+    }
+    
+    .modal-content {
+        width: 95%;
+        margin: 10% auto;
+        padding: 20px;
+    }
+    
+    .statistics-overview {
+        grid-template-columns: 1fr;
+    }
+    
+    .completed-competitor-scores {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .chart-bars {
+        height: 150px;
+    }
+    
+    .completion-indicator {
+        font-size: 10px;
+        padding: 2px 6px;
+    }
+    
+    .retry-btn {
+        padding: 6px 12px;
+        font-size: 11px;
+    }
+}

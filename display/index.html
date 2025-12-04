@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>安邮职规赛评分系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            color: #fff;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+            position: relative;
+        }
+        
+        /* 背景图片 */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #87CEEB, #1E90FF, #00BFFF);
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+        
+        /* 主容器 */
+        .display-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 2rem;
+            animation: containerFadeIn 1s ease-out;
+        }
+        
+        @keyframes containerFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* 评分区域添加脉冲效果 */
+        .scoring-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .scoring-area::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: radial-gradient(circle at center, rgba(255, 215, 0, 0.05), transparent);
+            border-radius: 20px;
+            z-index: -1;
+            animation: subtlePulse 3s ease-in-out infinite;
+        }
+        
+        @keyframes subtlePulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* 选手信息区域 */
+        .competitor-info {
+            text-align: center;
+            margin-bottom: 2rem;
+            background: none;
+            padding: 0;
+            border: none;
+            box-shadow: none;
+        }
+        
+        .competitor-info h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            font-weight: 300;
+        }
+        
+        .competitor-number {
+            font-size: 6rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: none;
+            animation: numberShimmer 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes numberShimmer {
+            from { filter: brightness(1); }
+            to { filter: brightness(1.2); }
+        }
+        
+        /* 评分区域 */
+        .scoring-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            padding-top: 25rem;
+        }
+        
+        /* 评委打分状态 */
+        .judge-scores {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .judge-score-item {
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 1.5rem 1rem;
+            border-radius: 15px;
+            border: 2px solid rgba(255, 215, 0, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .judge-score-item.scored {
+            animation: scoredPulse 1s ease-in-out;
+        }
+        
+        @keyframes scoredPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .judge-name {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #ffff00;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        .score-value {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            transition: all 0.3s ease;
+        }
+        
+        .judge-score-item.scored .score-value {
+            color: #ffed4e;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 215, 0, 0.8);
+            animation: scoreGlow 1.5s ease-in-out infinite alternate;
+        }
+        
+
+        
+        /* 最终得分显示 */
+        .final-score-container {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .final-score-container.show {
+            display: flex;
+        }
+        
+        .final-score-content {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 215, 0, 0.1));
+            padding: 5rem;
+            border-radius: 30px;
+            border: 3px solid rgba(255, 215, 0, 0.6);
+            box-shadow: 
+                0 0 60px rgba(255, 215, 0, 0.4),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(15px);
+            animation: finalScoreEnter 0.8s ease-out;
+        }
+        
+        @keyframes finalScoreEnter {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+        
+        .final-score-title {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            color: #fff;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        .final-score {
+            font-size: 12rem;
+            font-weight: bold;
+            color: #ffd700;
+            text-shadow: 6px 6px 12px rgba(0, 0, 0, 0.8);
+            margin-bottom: 2rem;
+            animation: scoreGlow 1s ease-in-out infinite alternate;
+        }
+        
+        @keyframes scoreGlow {
+            from { text-shadow: 6px 6px 12px rgba(0, 0, 0, 0.8); }
+            to { text-shadow: 6px 6px 12px rgba(0, 0, 0, 0.8), 0 0 20px #ffd700; }
+        }
+        
+        .score-info {
+            font-size: 1.8rem;
+            color: #fff;
+            margin-top: 2rem;
+        }
+        
+        /* 提示信息 */
+        .notification {
+            text-align: center;
+            font-size: 1.5rem;
+            color: #fff;
+            padding: 1.5rem 2rem;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 255, 255, 0.1));
+            border-radius: 15px;
+            margin-top: 1rem;
+            border: 1px solid rgba(255, 215, 0, 0.4);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.2);
+            animation: notificationSlideIn 0.5s ease-out;
+        }
+        
+        @keyframes notificationSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+
+        
+        /* 响应式设计 */
+        @media (max-width: 1200px) {
+            .judge-scores {
+                gap: 1rem;
+            }
+            
+            .competitor-number {
+                font-size: 4rem;
+            }
+            
+            .score-value {
+                font-size: 2.5rem;
+            }
+            
+            .final-score {
+                font-size: 8rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .display-container {
+                padding: 1rem;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .competitor-number {
+                font-size: 3rem;
+            }
+            
+            .judge-scores {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0.8rem;
+            }
+            
+            .score-value {
+                font-size: 2rem;
+            }
+            
+            .final-score {
+                font-size: 6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景图片 -->
+    <div class="background"></div>
+    
+    <!-- 主容器 -->
+    <div class="display-container">
+        
+        <!-- 选手信息区域 -->
+        <div class="competitor-info">
+            <h3 id="competitor-track">请等待管理端推送选手...</h3>
+            <div id="competitor-number" class="competitor-number">--</div>
+        </div>
+        
+        <!-- 评分区域 -->
+        <div class="scoring-area">
+            <div class="judge-scores">
+                <!-- 评委1 -->
+                <div class="judge-score-item" id="judge-1">
+                    <span class="judge-name">评委1</span>
+                    <span class="score-value" id="score-1">--</span>
+                </div>
+                
+                <!-- 评委2 -->
+                <div class="judge-score-item" id="judge-2">
+                    <span class="judge-name">评委2</span>
+                    <span class="score-value" id="score-2">--</span>
+                </div>
+                
+                <!-- 评委3 -->
+                <div class="judge-score-item" id="judge-3">
+                    <span class="judge-name">评委3</span>
+                    <span class="score-value" id="score-3">--</span>
+                </div>
+                
+                <!-- 评委4 -->
+                <div class="judge-score-item" id="judge-4">
+                    <span class="judge-name">评委4</span>
+                    <span class="score-value" id="score-4">--</span>
+                </div>
+                
+                <!-- 评委5 -->
+                <div class="judge-score-item" id="judge-5">
+                    <span class="judge-name">评委5</span>
+                    <span class="score-value" id="score-5">--</span>
+                </div>
+            </div>
+            
+            <!-- 通知区域 -->
+            <div id="notification" class="notification" style="display: none;"></div>
+        </div>
+        
+
+    </div>
+    
+    <!-- 最终得分显示 -->
+    <div id="final-score-container" class="final-score-container">
+        <div class="final-score-content">
+            <h3 class="final-score-title" id="final-competitor-info">选手最终得分</h3>
+            <div class="final-score" id="final-score-value">--</div>
+            <div class="score-info">
+                <p id="final-score-details">正在计算最终得分...</p>
+                <p id="final-score-timer">3秒后返回</p>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 全局变量
+        let currentCompetitor = null;
+        let previousCompetitorId = null;
+        let finalScoreTimer = 3;
+        let timerInterval = null;
+        let allScoresSubmitted = false;
+        
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 开始定时刷新数据
+            startPolling();
+        });
+        
+        // 开始轮询数据
+        function startPolling() {
+            // 立即执行一次
+            refreshData();
+            
+            // 每2秒刷新一次数据
+            setInterval(refreshData, 2000);
+        }
+        
+        // 刷新所有数据
+        function refreshData() {
+            // 获取当前选手信息
+            fetch('../api/get_current_competitor.php')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        currentCompetitor = data.competitor;
+                        
+                        // 检查选手是否变更
+                        if (previousCompetitorId !== currentCompetitor.id) {
+                            previousCompetitorId = currentCompetitor.id;
+                            showNotification(`正在评分：${getCompetitorFullInfo(currentCompetitor.competitor_number)}`);
+                            allScoresSubmitted = false;
+                            resetJudgeScores();
+                            hideFinalScoreDisplay();
+                        }
+                        
+                        // 如果正在显示最终得分，不刷新数据
+                        if (allScoresSubmitted) {
+                            return;
+                        }
+                        
+                        // 更新选手信息显示
+                        updateCompetitorDisplay(currentCompetitor.competitor_number);
+                        
+                        // 获取选手评分
+                        return fetch(`../api/get_scores.php?competitor_id=${currentCompetitor.id}`);
+                    } else {
+                        // 没有正在评分的选手（可能是清屏状态）
+                        currentCompetitor = null;
+                        previousCompetitorId = null;
+                        updateCompetitorDisplay(null);
+                        resetJudgeScores();
+                        hideFinalScoreDisplay();
+                        return Promise.reject('没有正在评分的选手');
+                    }
+                })
+                .then(response => response ? response.json() : null)
+                .then(scoreData => {
+                    if (scoreData && scoreData.success && scoreData.scores) {
+                        // 更新评委评分显示
+                        updateJudgeScores(scoreData.scores);
+                        
+                        // 检查是否所有评委都已打分
+                        checkAllScoresSubmitted(scoreData.scores);
+                    }
+                })
+                .catch(error => {
+                    console.error('获取数据失败:', error);
+                });
+        }
+        
+        // 更新选手显示
+        function updateCompetitorDisplay(competitorNumber) {
+            const competitorTrack = document.getElementById('competitor-track');
+            const competitorNumberEl = document.getElementById('competitor-number');
+            
+            if (competitorNumber) {
+                // 判断赛道
+                const trackInfo = getTrackInfo(competitorNumber);
+                competitorTrack.textContent = `${trackInfo.trackName} | ${trackInfo.displayNumber}`;
+                competitorNumberEl.textContent = trackInfo.displayNumber;
+            } else {
+                competitorTrack.textContent = '请等待管理端推送选手...';
+                competitorNumberEl.textContent = '--';
+            }
+        }
+        
+        // 获取选手赛道信息
+        function getTrackInfo(competitorNumber) {
+            // 判断赛道：001-003为就业赛道，01-27为成长赛道
+            if (competitorNumber === '001' || competitorNumber === '002' || competitorNumber === '003') {
+                return {
+                    trackName: '就业赛道',
+                    displayNumber: `${competitorNumber}号选手`,
+                    fullName: `就业赛道${competitorNumber}号选手`
+                };
+            } else if (/^\d{2}$/.test(competitorNumber) && parseInt(competitorNumber) >= 1 && parseInt(competitorNumber) <= 27) {
+                const num = parseInt(competitorNumber).toString();
+                return {
+                    trackName: '成长赛道',
+                    displayNumber: `${num}号选手`,
+                    fullName: `成长赛道${num}号选手`
+                };
+            } else {
+                // 默认处理
+                return {
+                    trackName: '未知赛道',
+                    displayNumber: `${competitorNumber}号选手`,
+                    fullName: `${competitorNumber}号选手`
+                };
+            }
+        }
+        
+        // 获取选手完整信息
+        function getCompetitorFullInfo(competitorNumber) {
+            const trackInfo = getTrackInfo(competitorNumber);
+            return trackInfo.fullName;
+        }
+        
+        // 更新评委评分
+        function updateJudgeScores(scores) {
+            // 重置所有评分显示
+            resetJudgeScores();
+            
+            // 创建评分映射
+            const scoreMap = {};
+            scores.forEach(score => {
+                scoreMap[score.judge_name] = score.score;
+            });
+            
+            // 更新每个评委的评分显示
+            for (let i = 1; i <= 5; i++) {
+                const judgeName = `评委${i}`;
+                const scoreElement = document.getElementById(`score-${i}`);
+                const judgeElement = document.getElementById(`judge-${i}`);
+                
+                if (scoreMap[judgeName]) {
+                    scoreElement.textContent = parseFloat(scoreMap[judgeName]).toFixed(2);
+                    judgeElement.classList.add('scored');
+                }
+            }
+        }
+        
+        // 重置评委评分显示
+        function resetJudgeScores() {
+            for (let i = 1; i <= 5; i++) {
+                const scoreElement = document.getElementById(`score-${i}`);
+                const judgeElement = document.getElementById(`judge-${i}`);
+                
+                scoreElement.textContent = '--';
+                judgeElement.classList.remove('scored');
+            }
+        }
+        
+        // 检查是否所有评委都已打分
+        function checkAllScoresSubmitted(scores) {
+            // 如果已经显示最终得分，不再检查
+            if (allScoresSubmitted) {
+                return;
+            }
+            
+            // 检查是否有5个评分（5位评委都已打分）
+            if (scores.length === 5) {
+                allScoresSubmitted = true;
+                
+                // 计算最终得分（去除最高分和最低分）
+                const scoreValues = scores.map(s => parseFloat(s.score)).sort((a, b) => a - b);
+                const middleScores = scoreValues.slice(1, -1); // 去除最高分和最低分
+                const finalScore = middleScores.reduce((sum, score) => sum + score, 0) / middleScores.length;
+                
+                // 显示最终得分
+                showFinalScore(finalScore, scoreValues);
+            }
+        }
+        
+        // 显示最终得分
+        function showFinalScore(finalScore, allScores) {
+            const finalScoreContainer = document.getElementById('final-score-container');
+            const finalScoreValue = document.getElementById('final-score-value');
+            const finalCompetitorInfo = document.getElementById('final-competitor-info');
+            const finalScoreDetails = document.getElementById('final-score-details');
+            const finalScoreTimer = document.getElementById('final-score-timer');
+            
+            // 更新显示内容
+            finalCompetitorInfo.textContent = getCompetitorFullInfo(currentCompetitor.competitor_number);
+            finalScoreValue.textContent = finalScore.toFixed(2);
+            
+            // 准备评分详情
+            const sortedScores = [...allScores].sort((a, b) => a - b);
+            finalScoreDetails.innerHTML = `评委评分：${allScores.join('，')}<br>去除最高分${sortedScores[sortedScores.length - 1]}和最低分${sortedScores[0]}`;
+            
+            // 显示最终得分面板
+            finalScoreContainer.classList.add('show');
+            
+            // 移除倒计时显示，保留展示状态
+            finalScoreTimer.textContent = `最终得分已确定`;
+            
+            // 不再自动隐藏，保持展示状态
+        }
+        
+        // 隐藏最终得分显示
+        function hideFinalScoreDisplay() {
+            const finalScoreContainer = document.getElementById('final-score-container');
+            const finalScoreValue = document.getElementById('final-score-value');
+            const finalCompetitorInfo = document.getElementById('final-competitor-info');
+            const finalScoreDetails = document.getElementById('final-score-details');
+            const finalScoreTimer = document.getElementById('final-score-timer');
+            
+            // 隐藏最终得分面板
+            finalScoreContainer.classList.remove('show');
+            
+            // 重置显示内容
+            finalScoreValue.textContent = '--';
+            finalCompetitorInfo.textContent = '选手最终得分';
+            finalScoreDetails.innerHTML = '正在计算最终得分...';
+            finalScoreTimer.textContent = '3秒后返回';
+            
+            // 重置状态标志
+            allScoresSubmitted = false;
+            
+            // 清理计时器
+            if (timerInterval) {
+                clearInterval(timerInterval);
+                timerInterval = null;
+            }
+        }
+        
+        // 显示通知
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.style.display = 'block';
+            
+            // 3秒后隐藏通知
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

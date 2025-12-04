@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>评委打分系统 - 评委端</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <div class="judge-container">
+        <header class="judge-header">
+            <h1>评委打分系统 - 评委端</h1>
+            <div id="judge-info" class="judge-info">
+                <div id="judge-login-section" class="judge-login-section">
+                    <h2>请选择您的身份登录</h2>
+                    <div class="judge-buttons">
+                        <button class="judge-btn" onclick="loginJudge('评委1')">评委1</button>
+                        <button class="judge-btn" onclick="loginJudge('评委2')">评委2</button>
+                        <button class="judge-btn" onclick="loginJudge('评委3')">评委3</button>
+                        <button class="judge-btn" onclick="loginJudge('评委4')">评委4</button>
+                        <button class="judge-btn" onclick="loginJudge('评委5')">评委5</button>
+                    </div>
+                </div>
+                
+                <div id="judge-welcome" class="judge-welcome" style="display: none;">
+                    <h2>欢迎，<span id="judge-name"></span></h2>
+                    <button onclick="logoutJudge()">切换评委</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="judge-main">
+            <section id="scoring-section" class="scoring-section" style="display: none;">
+                <h2>当前评分</h2>
+                <div class="current-competitor-info">
+                    <h3>选手编号</h3>
+                    <div id="competitor-number" class="competitor-number">等待推送...</div>
+                </div>
+                
+                <div class="score-input-section">
+                    <h3>请输入分数 (0.00 - 100.00)</h3>
+                    <div class="score-display">
+                        <input type="text" id="score-input" readonly placeholder="请使用虚拟键盘输入分数" maxlength="6">
+                        <span class="unit">分</span>
+                    </div>
+                    <div class="virtual-keyboard">
+                        <div class="keyboard-row">
+                            <button type="button" class="key-btn" data-digit="7">7</button>
+                            <button type="button" class="key-btn" data-digit="8">8</button>
+                            <button type="button" class="key-btn" data-digit="9">9</button>
+                        </div>
+                        <div class="keyboard-row">
+                            <button type="button" class="key-btn" data-digit="4">4</button>
+                            <button type="button" class="key-btn" data-digit="5">5</button>
+                            <button type="button" class="key-btn" data-digit="6">6</button>
+                        </div>
+                        <div class="keyboard-row">
+                            <button type="button" class="key-btn" data-digit="1">1</button>
+                            <button type="button" class="key-btn" data-digit="2">2</button>
+                            <button type="button" class="key-btn" data-digit="3">3</button>
+                        </div>
+                        <div class="keyboard-row">
+                            <button type="button" class="key-btn special" data-digit=".">.</button>
+                            <button type="button" class="key-btn" data-digit="0">0</button>
+                            <button type="button" class="key-btn special danger" onclick="clearScore(); return false;">清除</button>
+                        </div>
+                    </div>
+                    <div class="score-controls">
+                        <button onclick="submitScore()" class="submit-btn" id="submit-btn" disabled>确认提交</button>
+                    </div>
+                    <div class="current-score">
+                        当前输入分数: <span id="selected-score">-</span>
+                    </div>
+                </div>
+            </section>
+
+            <section id="waiting-section" class="waiting-section">
+                <div class="waiting-message">
+                    <h2>等待管理端推送选手...</h2>
+                    <p>请保持在线状态</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="judge-footer">
+            <div id="connection-status" class="connection-status">连接状态: 正常</div>
+        </footer>
+    </div>
+
+    <script src="../assets/judge.js"></script>
+</body>
+</html>

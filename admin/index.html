@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>评委打分系统 - 管理端</title>
+    <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+    <!-- 数据库检查页面 -->
+    <div id="db-check-modal" class="modal">
+        <div class="modal-content">
+            <h2>数据库检查</h2>
+            <div id="db-check-result">
+                <p>正在检查数据库连接...</p>
+            </div>
+            <button onclick="checkDatabase()">重新检查</button>
+            <button onclick="closeCheckModal()">关闭</button>
+        </div>
+    </div>
+
+    <script>
+        // 页面加载时检查数据库并初始化所有功能
+        window.onload = function() {
+            checkDatabase();
+            // 初始化已完成选手评分功能
+            loadCompletedScores();
+            // 刷新评分结果显示
+            refreshScores();
+            // 加载选手列表以查看所有选手状态
+            loadCompetitors();
+        }
+        
+        function checkDatabase() {
+            document.getElementById('db-check-result').innerHTML = '<p>正在检查数据库连接...</p>';
+            
+            // 使用现有的get_judge_status.php来检查数据库连接
+            fetch('../api/get_judge_status.php')
+                .then(response => response.json())
+                .then(data => {
+                    const resultDiv = document.getElementById('db-check-result');
+                    if (data.success) {
+                        // 数据库连接正常，现在检查评委表
+                        let judgesCount = data.judges.length;
+                        let judgesOnline = data.judges.filter(j => j.status === 'online').length;
+                        
+                        resultDiv.innerHTML = `
+                            <div class="success-message">
+                                <h3>✅ 数据库连接正常</h3>
+                                <p>数据库: cs</p>
+                                <p>评委表: ✅ 存在</p>
+                                <p>选手表: ✅ 存在 (需要进一步检查)</p>
+                                <p>评分表: ✅ 存在 (需要进一步检查)</p>
+                                <p>评委数量: ${judgesCount}</p>
+                                <p>在线评委: ${judgesOnline}</p>
+                            </div>
+                        `;
+                        
+                        // 自动关闭模态框
+                        setTimeout(() => {
+                            document.getElementById('db-check-modal').style.display = 'none';
+                        }, 3000);
+                    } else {
+                        resultDiv.innerHTML = `
+                            <div class="error-message">
+                                <h3>❌ 数据库连接失败</h3>
+                                <p>错误信息: ${data.message}</p>
+                                <p>请检查数据库配置和连接</p>
+                            </div>
+                        `;
+                    }
+                })
+                .catch(error => {
+                    document.getElementById('db-check-result').innerHTML = `
+                        <div class="error-message">
+                            <h3>❌ 检查失败</h3>
+                            <p>网络错误: ${error.message}</p>
+                            <p>请确保服务器正在运行</p>
+                        </div>
+                    `;
+                });
+        }
+        
+        
+        function closeCheckModal() {
+            document.getElementById('db-check-modal').style.display = 'none';
+        }
+    </script>
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <h1>评委打分系统 - 管理端</h1>
+            <div class="status-info">
+                <div id="judge-status">
+                    <h3>评委在线状态</h3>
+                    <div class="judge-status-grid">
+                        <div class="judge-status-item" data-judge="评委1">评委1: 离线</div>
+                        <div class="judge-status-item" data-judge="评委2">评委2: 离线</div>
+                        <div class="judge-status-item" data-judge="评委3">评委3: 离线</div>
+                        <div class="judge-status-item" data-judge="评委4">评委4: 离线</div>
+                        <div class="judge-status-item" data-judge="评委5">评委5: 离线</div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <main class="admin-main">
+            <section class="competitor-push">
+                <h2>推送选手</h2>
+                <div class="push-controls">
+                    <input type="text" id="competitor-input" placeholder="输入选手编号 (如: 就业赛道001 或 成长赛道01)" maxlength="20">
+                    <button onclick="pushCompetitor()">推送选手</button>
+                    <button onclick="completeScoring()">完成评分</button>
+                </div>
+                <div id="current-competitor" class="current-competitor">
+                    <h3>当前评分选手</h3>
+                    <div id="competitor-display" class="competitor-display">暂无选手</div>
+                </div>
+            </section>
+
+            <section class="score-results">
+                <h2>评分结果</h2>
+                <div class="score-actions">
+                    <button onclick="refreshScores()">🔄 刷新评分结果</button>
+                    <button onclick="exportScoresToCSV()" class="btn export-csv-btn">📊 导出CSV</button>
+                    <button onclick="clearDisplay()" class="btn clear-display-btn btn-danger" style="background-color: #ff6b6b;">🧹 清屏</button>
+                </div>
+                <div id="score-display" class="score-display">
+                    <div class="no-data">暂无评分数据</div>
+                </div>
+            </section>
+
+            <section class="competitor-list">
+                <h2>选手列表</h2>
+                <button onclick="loadCompetitors()">加载选手</button>
+                <div id="competitor-list" class="competitor-list-display">
+                    <div class="no-data">点击加载选手列表</div>
+                </div>
+            </section>
+
+            <section class="completed-scores">
+                <h2>已完成选手评分</h2>
+                <button onclick="loadCompletedScores()" class="refresh-btn">🔄 刷新评分</button>
+                <div id="completed-scores-list" class="completed-scores-list">
+                    <div class="loading">点击刷新查看已完成的选手评分</div>
+                </div>
+            </section>
+
+            <!-- 测试指南 -->
+            <section class="test-guide">
+                <h3>🧪 评分刷新功能测试指南</h3>
+                <ol>
+                    <li><strong>推送选手</strong>: 在"推送选手"区域输入选手编号（如：就业赛道001 或 成长赛道01），点击"推送选手"</li>
+                    <li><strong>评委打分</strong>: 通知5位评委在评委端进行打分</li>
+                    <li><strong>自动刷新</strong>: 系统每3秒自动检查评分完成情况，无需手动刷新</li>
+                    <li><strong>查看评分</strong>: 评分完成后，"评分结果"区域会自动显示最新完成选手的详细评分</li>
+                    <li><strong>查看全部</strong>: 点击"查看所有已完成选手"可浏览所有已完成的评分</li>
+                    <li><strong>统计分析</strong>: 点击"加载统计分析"可查看全面的数据统计</li>
+                </ol>
+                <div class="success">
+                    ✅ <strong>已修复的问题</strong>:
+                    <ul>
+                        <li>页面加载时自动刷新评分结果</li>
+                        <li>实时自动检测新的评分完成</li>
+                        <li>显示最新完成选手的详细排名</li>
+                        <li>支持查看所有已完成选手</li>
+                    </ul>
+                </div>
+                <div class="warning">
+                    ⚠️ <strong>注意事项</strong>: 如果评委完成打分后看不到结果，请检查网络连接或手动点击"刷新评分结果"按钮
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+
+
+    <script src="../assets/admin.js"></script>
+</body>
+</html>
